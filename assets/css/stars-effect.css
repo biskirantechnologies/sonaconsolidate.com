@@ -1,0 +1,594 @@
+/* Stars Effect CSS - Full Page Immersive Experience */
+
+/* Page-specific dark background for star effects */
+.stars-page {
+  background: #0a0a0a !important;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Stars canvas covering entire page */
+.stars-page #stars-container {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Ensure all content appears above stars */
+.stars-page > *:not(#stars-container) {
+  position: relative;
+  z-index: 10;
+}
+
+/* Special handling for navigation and fixed elements */
+.stars-page .header-area,
+.stars-page .sidemenu-area,
+.stars-page .mobile-menu,
+.stars-page .fixed-top,
+.stars-page .navbar {
+  z-index: 1000 !important;
+  position: relative;
+}
+
+/* Hide default cursor on pages with stars */
+.stars-page {
+  cursor: none;
+}
+
+/* Ensure content is visible on dark background - only for stars pages */
+.stars-page, .stars-page * {
+  color: #ffffff !important;
+}
+
+/* Override specific elements that might have dark text - only for stars pages */
+.stars-page h1, .stars-page h2, .stars-page h3, .stars-page h4, .stars-page h5, .stars-page h6, 
+.stars-page p, .stars-page span, .stars-page div, .stars-page a {
+  color: #ffffff !important;
+}
+
+/* Keep some elements with their original colors for branding - only for stars pages */
+.stars-page .logo, .stars-page .logo *, .stars-page [class*="logo"] * {
+  color: inherit !important;
+}
+
+/* Button and link styling for dark background - only for stars pages */
+.stars-page .btn, .stars-page button, .stars-page a.btn {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.stars-page .btn:hover, .stars-page button:hover, .stars-page a.btn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  transform: translateY(-2px);
+}
+
+/* Ensure content is visible on dark background - only for stars pages */
+.stars-page, .stars-page * {
+  color: #ffffff !important;
+}
+
+/* Override specific elements that might have dark text - only for stars pages */
+.stars-page h1, .stars-page h2, .stars-page h3, .stars-page h4, .stars-page h5, .stars-page h6, 
+.stars-page p, .stars-page span, .stars-page div, .stars-page a {
+  color: #ffffff !important;
+}
+
+/* Keep some elements with their original colors for branding - only for stars pages */
+.stars-page .logo, .stars-page .logo *, .stars-page [class*="logo"] * {
+  color: inherit !important;
+}
+
+/* Button and link styling for dark background - only for stars pages */
+.stars-page .btn, .stars-page button, .stars-page a.btn {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.stars-page .btn:hover, .stars-page button:hover, .stars-page a.btn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  transform: translateY(-2px);
+}
+
+/* Custom Cursor Styles */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  z-index: 9999;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px rgba(100, 180, 255, 0.8), 0 0 20px rgba(100, 180, 255, 0.5);
+  transition: all 0.1s ease-out;
+}
+
+.cursor-outline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  z-index: 9998;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease-out;
+}
+
+/* Ripple effect for cursor clicks */
+@keyframes cursorRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(10);
+    opacity: 0;
+  }
+}
+
+.cursor-ripple {
+  animation: cursorRipple 0.8s ease-out;
+}
+
+/* Stars container styles */
+#stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background: transparent;
+}
+
+#stars-container canvas {
+  pointer-events: auto;
+}
+
+/* Glassmorphism background overlay */
+.glass-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.05) 0%, 
+    rgba(255, 255, 255, 0.1) 25%, 
+    rgba(255, 255, 255, 0.05) 50%, 
+    rgba(255, 255, 255, 0.1) 75%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  pointer-events: none;
+  z-index: -2;
+  opacity: 0.3;
+}
+
+/* Animated glass particles */
+.glass-particle {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+  animation: floatParticle 20s infinite linear;
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(100vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) translateX(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Stars toggle button styles */
+.stars-toggle-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stars-toggle-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.stars-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.stars-toggle-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Performance stats display */
+#stars-stats {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  padding: 10px;
+  font-size: 12px;
+  z-index: 10000;
+  font-family: 'Courier New', monospace;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-right-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#stars-memory {
+  position: fixed;
+  top: 40px;
+  left: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  padding: 10px;
+  font-size: 12px;
+  z-index: 10000;
+  font-family: 'Courier New', monospace;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-right-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Interactive elements glow effect */
+.clickable {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.clickable::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  background: linear-gradient(45deg, transparent, rgba(100, 180, 255, 0.3), transparent);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.clickable:hover::before {
+  opacity: 1;
+}
+
+/* Scroll-based background animations */
+@keyframes backgroundShift {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+.animated-background {
+  background: linear-gradient(45deg, 
+    rgba(0, 50, 100, 0.1), 
+    rgba(0, 100, 200, 0.1), 
+    rgba(50, 150, 255, 0.1), 
+    rgba(0, 50, 100, 0.1));
+  background-size: 400% 400%;
+  animation: backgroundShift 20s ease infinite;
+}
+
+/* Responsive cursor design */
+@media (max-width: 768px) {
+  body {
+    cursor: auto; /* Restore default cursor on mobile */
+  }
+  
+  .cursor-dot,
+  .cursor-outline {
+    display: none; /* Hide custom cursor on mobile */
+  }
+  
+  .cursor-trail {
+    display: none; /* Hide trail on mobile */
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .cursor-dot {
+    background-color: #fff;
+    box-shadow: 0 0 5px #000;
+  }
+  
+  .cursor-outline {
+    border-color: #fff;
+  }
+  
+  .stars-toggle-btn {
+    background: #000;
+    border: 2px solid #fff;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot,
+  .cursor-outline {
+    transition: none;
+  }
+  
+  .glass-particle {
+    animation: none;
+  }
+  
+  .animated-background {
+    animation: none;
+  }
+  
+  .clickable {
+    transition: none;
+  }
+  
+  .stars-toggle-btn {
+    transition: none;
+  }
+}
+
+/* Focus styles for accessibility */
+.stars-toggle-btn:focus {
+  outline: 2px solid #64b4ff;
+  outline-offset: 2px;
+}
+
+/* Print styles - hide visual effects when printing */
+@media print {
+  #stars-container,
+  .cursor-dot,
+  .cursor-outline,
+  .cursor-trail,
+  .glass-overlay,
+  .glass-particle,
+  .stars-toggle-btn,
+  #stars-stats,
+  #stars-memory {
+    display: none !important;
+  }
+}
+
+/* Dark mode enhancements */
+@media (prefers-color-scheme: dark) {
+  .cursor-dot {
+    box-shadow: 0 0 15px rgba(150, 200, 255, 0.8), 0 0 30px rgba(150, 200, 255, 0.5);
+  }
+  
+  .cursor-outline {
+    border-color: rgba(200, 220, 255, 0.6);
+  }
+}
+
+/* Light mode adjustments */
+@media (prefers-color-scheme: light) {
+  .cursor-dot {
+    background-color: rgba(50, 50, 50, 0.9);
+    box-shadow: 0 0 10px rgba(50, 100, 150, 0.8), 0 0 20px rgba(50, 100, 150, 0.5);
+  }
+  
+  .cursor-outline {
+    border-color: rgba(50, 50, 50, 0.4);
+  }
+  
+  .stars-toggle-btn {
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+  }
+}
+
+/* Loading state styles */
+.stars-loading {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  z-index: 10001;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stars-loading::after {
+  content: '...';
+  animation: loadingDots 1.5s infinite;
+}
+
+@keyframes loadingDots {
+  0%, 20% {
+    content: '';
+  }
+  40% {
+    content: '.';
+  }
+  60% {
+    content: '..';
+  }
+  80%, 100% {
+    content: '...';
+  }
+}
+
+/* Error state styles */
+.stars-error {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  color: rgba(255, 100, 100, 0.9);
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: Arial, sans-serif;
+  z-index: 10000;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+
+.stars-error.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth scrolling enhancement */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Additional glassmorphism elements */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.glass-button {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.glass-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Additional cursor trail styles */
+.cursor-trail {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  z-index: 9997;
+  pointer-events: none;
+  box-shadow: 0 0 5px rgba(100, 180, 255, 0.5);
+}
+
+/* WebGL context loss handling */
+.webgl-context-lost {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  color: rgba(255, 100, 100, 0.9);
+  padding: 20px;
+  border-radius: 10px;
+  font-family: Arial, sans-serif;
+  z-index: 10002;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+/* Performance warning styles */
+.performance-warning {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 165, 0, 0.1);
+  border: 1px solid rgba(255, 165, 0, 0.3);
+  color: rgba(255, 200, 100, 0.9);
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: Arial, sans-serif;
+  z-index: 10000;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  max-width: 300px;
+}
+
+/* Accessibility improvements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
